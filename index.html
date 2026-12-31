@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VibeCode Audit — Deterministic client-side static code analyzer for Security, RTL Arabic localization, Accessibility (WCAG), and SEO." />
+  <title>VibeCode Audit — Security, RTL, A11y &amp; SEO Inspector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">
+            <span data-i18n="brandTitle">VibeCode Audit</span>
+            <span class="brand-badge">v1.0</span>
+          </h1>
+          <p class="brand-subtitle" data-i18n="brandSubtitle">Deterministic Static Analyzer — Security, RTL, A11y &amp; SEO</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="runAuditBtn" type="button" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          <span data-i18n="runAudit">Run Audit</span>
+        </button>
+        <button id="exportJsonBtn" type="button" class="btn btn-secondary" disabled>
+          <span data-i18n="exportJson">Export JSON</span>
+        </button>
+        <button id="printPdfBtn" type="button" class="btn btn-secondary" disabled>
+          <span data-i18n="printPdf">Print / PDF</span>
+        </button>
+        <button id="langToggleBtn" type="button" class="btn btn-ghost lang-toggle" aria-label="Switch Language">
+          <span data-i18n="langSwitch">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <!-- Editor Pane -->
+      <section class="pane editor-pane" aria-label="Source Code Input">
+        <div class="pane-header">
+          <div class="pane-title-group">
+            <h2 class="pane-title" data-i18n="sourcePaneTitle">Source Code Input</h2>
+          </div>
+          <div class="pane-tools">
+            <label for="sampleSelect" class="sr-only">Sample selector</label>
+            <select id="sampleSelect" class="sample-select">
+              <option value="" data-i18n="loadSamplePlaceholder">Load Sample...</option>
+              <option value="vulnerable-ar" data-i18n="sampleVulnerableAr">Vulnerable Arabic Page</option>
+              <option value="clean-en" data-i18n="sampleCleanEn">Production-Ready Page (100/100)</option>
+            </select>
+
+            <label for="fileUploadInput" class="btn btn-secondary" style="margin:0;">
+              <span data-i18n="uploadFile">Upload File</span>
+            </label>
+            <input id="fileUploadInput" type="file" class="sr-only" accept=".html,.htm,.js,.mjs,.css,.txt" />
+
+            <button id="clearBtn" type="button" class="btn btn-ghost">
+              <span data-i18n="clearCode">Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="editorContainer" class="editor-container">
+          <pre id="lineGutter" class="line-gutter" aria-hidden="true">1</pre>
+          <label for="codeInput" class="sr-only">Source code editor</label>
+          <textarea
+            id="codeInput"
+            class="code-textarea"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            data-i18n-placeholder="editorPlaceholder"
+            placeholder="Paste HTML, CSS, or JavaScript here..."
+          ></textarea>
+        </div>
+
+        <div class="editor-statusbar">
+          <div class="status-meta">
+            <span><span data-i18n="linesLabel">Lines</span>: <strong id="lineCount">1</strong></span>
+            <span><span data-i18n="sizeLabel">Size</span>: <strong id="sizeCount">0 B</strong></span>
+          </div>
+          <div>
+            <span><span data-i18n="timeLabel">Audit Time</span>: <strong id="auditTime">--</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Report Pane -->
+      <section class="pane report-pane" aria-label="Audit Report">
+        <div class="pane-header">
+          <div class="pane-title-group">
+            <h2 class="pane-title" data-i18n="reportPaneTitle">Audit Report</h2>
+          </div>
+          <span id="activeFileName" class="mono" style="font-size:11.5px;color:var(--ink-muted);">untitled-snippet.html</span>
+        </div>
+
+        <div id="errorBanner" class="alert-banner" role="alert" hidden>
+          <span id="errorText"></span>
+          <button id="dismissErrorBtn" type="button" class="btn btn-ghost" aria-label="Dismiss error">✕</button>
+        </div>
+
+        <div id="reportContainer" class="report-scroll"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span data-i18n="footerAuthor">Engineered by Eng. Mohamed Samir El-Bayaa — Digital Academy</span>
+      <span data-i18n="footerPrivacy">100% Client-Side • Zero Data Leaves Your Browser</span>
+      <a href="https://github.com/MohamedElbiaa/vibecode-audit" target="_blank" rel="noopener noreferrer" data-i18n="footerRepo">GitHub Repository</a>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

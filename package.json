@@ -1,0 +1,8 @@
+{
+  "name": "vibecode-audit",
+  "version": "1.0.0",
+  "description": "Deterministic static analyzer for Web Security, RTL Arabic localization, Accessibility (WCAG), and SEO.",
+  "type": "module",
+  "author": "Eng. Mohamed Samir El-Bayaa <mohamedelbiaa.ai@gmail.com>",
+  "license": "MIT"
+}
