@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial; direction: ltr; }
+    .hero { margin-left: 40px; text-align: left; float: right; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>مرحباً بكم في منصة التدريب</h1>
+    <h3>دورات الذكاء الاصطناعي</h3>
+    <img src="banner.jpg">
+    <input type="email" placeholder="البريد الإلكتروني">
+    <button onclick="submitLead()"></button>
+    <a href="https://partner.example.com" target="_blank">شريكنا التقني</a>
+  </div>
+  <script src="http://cdn.insecure-example.com/analytics.js"></script>
+  <script>
+    const GOOGLE_KEY = "AIzaSyD9xK2mP7qR4tV8wY1zA3bC5dE6fG7hI8j";
+    function renderComment(text) {
+      document.getElementById('box').innerHTML = text;
+      eval("console.log('loaded')");
+    }
+  </script>
+</body>
+</html>
